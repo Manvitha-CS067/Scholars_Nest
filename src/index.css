@@ -1,0 +1,245 @@
+/* Scholars Nest - Liquid Responsive Theme */
+:root {
+  --bg-color: #f3f4f6;       
+  --card-bg: #ffffff;        
+  --primary: #3a5a40;        
+  --primary-hover: #344e41;  
+  --text-main: #2c3e50;      
+  --text-light: #6c757d;     
+  --shadow-soft: 0 10px 40px rgba(0,0,0,0.08);
+  --shadow-card: 0 4px 12px rgba(0,0,0,0.05);
+  --radius: 20px; 
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; }
+
+body { 
+  background-color: var(--bg-color); 
+  min-height: 100vh; 
+  color: var(--text-main); 
+  overflow-x: hidden; 
+}
+
+/* --- HEADER --- */
+.sk_header {
+  background: #ffffff;
+  height: 70px; 
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+  display: flex;
+  justify-content: center; 
+}
+
+.header-content {
+  width: 95%;
+  max-width: 1600px; 
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+}
+
+.brand-area { display: flex; align-items: center; gap: 10px; }
+.app-logo { height: 40px; width: auto; object-fit: contain; }
+/* Mobile-friendly version badge */
+.version-badge {
+    font-size: 0.8rem; fontWeight: 600; color: #6c757d; 
+    background: #f8f9fa; padding: 6px 12px; border-radius: 8px;
+}
+
+/* --- THE LIQUID GRID SYSTEM --- */
+.main-layout {
+  display: grid;
+  /* Define Areas: LeftAd | CenterApp | RightAd */
+  grid-template-areas: "left center right";
+  /* Columns: Flexible Sidebars | Wide Center | Flexible Sidebars */
+  grid-template-columns: 1fr minmax(600px, 900px) 1fr; 
+  gap: 30px; 
+  width: 95%; 
+  max-width: 1800px; 
+  margin: 0 auto;
+  padding: 100px 0 60px 0; 
+  align-items: start; 
+}
+
+/* Assigning Grid Areas */
+.ad-column-left { grid-area: left; }
+.sk_wrapper     { grid-area: center; }
+.ad-column-right { grid-area: right; }
+
+/* --- CENTER APP --- */
+.sk_wrapper {
+  background: var(--card-bg);
+  padding: 30px; 
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-soft);
+  border: 1px solid white;
+  position: relative;
+  z-index: 10;
+  transition: all 0.3s ease;
+}
+
+/* --- SIDEBAR ADS --- */
+.ad-column-left, .ad-column-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  position: sticky; 
+  top: 100px; 
+}
+
+.ad-card {
+  background: white; border-radius: 16px; padding: 20px; 
+  box-shadow: var(--shadow-card); transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(0,0,0,0.02); display: flex; flex-direction: column; gap: 10px;
+  text-align: center; position: relative; overflow: hidden;
+}
+.ad-card:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(58, 90, 64, 0.1); }
+.ad-visual { font-size: 3rem; background: #f8fafc; height: 100px; border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 5px; }
+.ad-badge { position: absolute; top: 10px; right: 10px; background: #e6fcf5; color: var(--primary); font-size: 0.6rem; font-weight: 800; padding: 4px 10px; border-radius: 20px; text-transform: uppercase; }
+.ad-title { font-size: 1rem; font-weight: 800; color: var(--text-main); }
+.ad-desc { font-size: 0.85rem; color: var(--text-light); line-height: 1.4; }
+.ad-btn { background: white; border: 2px solid var(--primary); color: var(--primary); padding: 10px; border-radius: 8px; font-weight: 700; cursor: pointer; transition: all 0.2s; font-size: 0.9rem; }
+.ad-btn:hover { background: var(--primary); color: white; }
+
+/* --- TELEPROMPTER & INPUT --- */
+.sk_text, .teleprompter-box {
+  width: 100%;
+  height: 70px; 
+  min-height: 70px; 
+  border: 2px solid #f1f3f5;
+  padding: 15px 20px;
+  border-radius: 16px;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  background: #ffffff;
+  color: var(--text-main);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.02);
+  white-space: pre-wrap;
+  overflow-y: auto; 
+  resize: vertical;
+}
+.sk_text:focus { outline: none; border-color: var(--primary); }
+
+.teleprompter-box { border-color: #3a5a40; color: var(--text-light); scroll-behavior: smooth; }
+.highlight-chunk { background-color: #d1fae5; color: #065f46; font-weight: 700; padding: 2px 4px; border-radius: 4px; border-bottom: 2px solid #34d399; }
+.dimmed-chunk { opacity: 0.5; }
+
+/* --- CONTROLS --- */
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+.sk_label { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: var(--text-light); margin-bottom: 6px; display: block; }
+.sk_form_select, .sk_form_input { width: 100%; padding: 10px; border: 2px solid #f1f3f5; border-radius: 10px; background: #f8f9fa; font-size: 0.95rem; font-weight: 500; }
+.toggle-btn { width: 100%; padding: 10px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; transition: all 0.3s ease; background: #f1f3f5; color: var(--text-light); font-size: 0.95rem; }
+.active-smart { background: var(--primary); color: white; }
+.active-manual { background: var(--text-main); color: white; }
+.dynamic-settings { background: rgba(58, 90, 64, 0.05); padding: 20px; border-radius: 16px; margin-bottom: 20px; border: 1px solid rgba(58, 90, 64, 0.1); }
+.manual-grid { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 15px; }
+.sk_range { width: 100%; margin: 10px 0; accent-color: var(--primary); height: 6px; }
+.hint { font-size: 0.8rem; color: var(--primary); display: block; margin-top: 8px; font-weight: 500; }
+.active-reader { margin-top: 20px; padding: 15px; background: var(--primary); color: white; border-radius: 16px; font-size: 1rem; box-shadow: 0 5px 15px rgba(58, 90, 64, 0.2); text-align: center; }
+.sk_controls { display: flex; gap: 15px; margin-top: 20px; }
+button { flex: 1; padding: 15px; border: none; border-radius: 12px; font-size: 1rem; font-weight: 700; cursor: pointer; transition: transform 0.1s; }
+button:active { transform: scale(0.98); }
+.btn-primary { background: var(--primary); color: white; box-shadow: 0 4px 10px rgba(58, 90, 64, 0.2); }
+.btn-danger { background: #e63946; color: white; box-shadow: 0 4px 10px rgba(230, 57, 70, 0.2); }
+.btn-resume { background: #f1c40f; color: #3e2e04; box-shadow: 0 4px 10px rgba(241, 196, 15, 0.2); }
+.number-stepper { display: flex; align-items: center; border: 2px solid #e9ecef; border-radius: 10px; background: white; overflow: hidden; height: 40px; }
+.stepper-btn { border: none; background: #f8f9fa; padding: 0 12px; cursor: pointer; color: var(--primary); font-weight: bold; font-size: 1.2rem; height: 100%; display: flex; align-items: center; justify-content: center; }
+.stepper-val { padding: 0 10px; font-weight: 700; font-size: 1rem; min-width: 35px; text-align: center; }
+.fade-in { animation: fadeIn 0.3s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+/* --- RESPONSIVE MAGIC --- */
+
+/* 1. TABLET MODE (Zoomed Desktop) */
+/* When screen gets tight (< 1200px), move sidebars to bottom */
+@media (max-width: 1200px) {
+  .main-layout {
+    grid-template-areas: 
+      "center center"
+      "left right"; /* Ads move below, side-by-side */
+    grid-template-columns: 1fr 1fr;
+    max-width: 800px;
+    padding-top: 90px;
+    gap: 20px;
+  }
+  
+  .ad-column-left, .ad-column-right {
+    position: static; /* Stop sticking */
+    flex-direction: row; /* Horizontal ads */
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .ad-card { flex: 1; min-width: 200px; }
+}
+
+/* 2. MOBILE MODE (Phone) */
+/* When screen is tiny (< 768px), stack everything vertically */
+@media (max-width: 768px) {
+  .main-layout {
+    grid-template-areas: 
+      "center"
+      "left"
+      "right"; /* Stack vertical */
+    grid-template-columns: 1fr;
+    padding: 85px 15px 40px 15px;
+    width: 100%;
+  }
+
+  .sk_wrapper { padding: 20px; }
+  
+  .settings-grid { grid-template-columns: 1fr; } /* Stack settings */
+  
+  .manual-grid { grid-template-columns: 1fr; } /* Stack manual settings */
+  
+  .ad-column-left, .ad-column-right {
+    flex-direction: column; /* Stack ads vertical again */
+  }
+  
+  .sk_text, .teleprompter-box { font-size: 1rem; } /* Smaller text for phone */
+}
+
+/* ... Keep all existing CSS ... */
+
+/* --- NEW: FLOATING SCROLL HINT (The "GPS" Notification) --- */
+.scroll-hint-floating {
+  position: fixed;
+  bottom: 30px; /* Floats just above the edge */
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--text-main); /* Dark color for contrast */
+  color: white;
+  padding: 12px 24px;
+  border-radius: 50px; /* Pill shape */
+  font-size: 0.9rem;
+  font-weight: 700;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  z-index: 2000; /* On top of everything */
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0; /* Hidden by default */
+  pointer-events: none; /* Let clicks pass through */
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.scroll-hint-visible {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  animation: float-bounce 2s infinite;
+}
+
+.scroll-hint-hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(20px); /* Slides down when hiding */
+}
+
+@keyframes float-bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(-5px); }
+}
